@@ -16,6 +16,8 @@ npm run submission -- --draft
 
 Diagram and terminal screenshot rendering requires Puppeteer's browser. To reuse an installed Chromium, set `PUPPETEER_EXECUTABLE_PATH` to its executable. CI reuses Playwright Chromium.
 
+Live tests (`*.live.test.ts`: a paid model repair and a real PR on the demo consumer) are opt-in. They run only when `SMA_LIVE_TESTS=1` is set in addition to their credentials, so `npm test` and `npm run test:coverage` never spend money or open a PR just because `.env` holds an API key or token. To run them deliberately: `SMA_LIVE_TESTS=1 npm test -w @sma/server -- test/repair.live.test.ts` (or `test/deliver.live.test.ts`).
+
 `test:coverage` writes actual per-file test counts and V8 percentages to `docs/unit-tests.md`, with JSON evidence in `coverage/`. It includes the evaluation workspace automatically once Increment 16 adds its test script. You can select groups for local checks, for example `npm run test:coverage -- packages/core scripts`; omitted groups are explicitly marked NOT RUN.
 
 `acceptance` records all twelve checks. AT-12 inspects the study named by `SMA_EVAL_LABEL` (for example `SMA_EVAL_LABEL=<label> npm run acceptance`) and is PASS only if `eval/results/<label>/results.json` is live, complete, has 3 repeats and every B2/B3 validation pass has a named human review; otherwise it says which of those is missing. PARTIAL means at least one required portion was not executed; a successful regression suite does not turn a missing live/provider or reviewed-study check into PASS. The four later checks invoke real test suites with scripted adapters as documented in their records. Inspect the terminal transcripts alongside the browser screenshots in `docs/acceptance/screenshots/inc14/`.

@@ -1,7 +1,10 @@
 /**
  * LIVE delivery smoke test (AT-08): opens a real pull request on the demo consumer repository
- * with the honest field-rename patch. Skipped unless GITHUB_TOKEN and SMA_DEMO_REPO
- * (`owner/name`) are set. The PR is left open for a human: **it is never merged**.
+ * with the honest field-rename patch. The PR is left open for a human: **it is never merged**.
+ *
+ * Opt-in only: runs when `SMA_LIVE_TESTS=1` is set AND GITHUB_TOKEN and SMA_DEMO_REPO
+ * (`owner/name`) are set. Credentials in `.env` alone never trigger it, so a plain `npm test`
+ * opens no PR. Run it with `SMA_LIVE_TESTS=1 npm test -w @sma/server -- test/deliver.live.test.ts`.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { loadRootEnv } from '../src/infra/db/env.js';
@@ -19,9 +22,12 @@ import { CORRECT_PATCH, consumer } from './repair-helpers.js';
 
 loadRootEnv();
 const [owner, name] = (process.env.SMA_DEMO_REPO ?? '').split('/');
-const live = Boolean(process.env.GITHUB_TOKEN?.trim() && owner && name);
+const optedIn = process.env.SMA_LIVE_TESTS === '1';
+const live = optedIn && Boolean(process.env.GITHUB_TOKEN?.trim() && owner && name);
 if (!live)
-  console.warn('[deliver] SKIPPING live delivery test: needs GITHUB_TOKEN and SMA_DEMO_REPO.');
+  console.warn(
+    '[deliver] SKIPPING live delivery test: needs SMA_LIVE_TESTS=1, GITHUB_TOKEN and SMA_DEMO_REPO.',
+  );
 
 describe.skipIf(!live)('live delivery to the demo consumer repository', () => {
   let client: ReturnType<typeof openTestDb>;
