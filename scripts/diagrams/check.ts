@@ -16,6 +16,12 @@ const exists = (p: string) => existsSync(join(root, p));
 
 const linked = [
   'docs/architecture.md',
+  'docs/deliverables.md',
+  'docs/final-report.md',
+  'docs/unit-tests.md',
+  'docs/presentation-outline.md',
+  'docs/diagrams/reverse-engineered.md',
+  'docs/acceptance/history/inc16/AT-12.md',
   'docs/diagrams/class-diagram.md',
   'docs/diagrams/statecharts.md',
   ...(exists('docs/acceptance')

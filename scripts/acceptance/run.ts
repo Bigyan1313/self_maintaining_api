@@ -103,8 +103,8 @@ async function main(): Promise<number> {
   const only = process.argv.slice(2).filter((a) => /^AT-\d\d$/.test(a));
   const records: CheckRecord[] = [];
   let secretsFound = 0;
-  // A full run replaces every output; a partial run (`npm run acceptance -- AT-02`) keeps the rest.
-  if (!only.length) rmSync(outDir, { recursive: true, force: true });
+  // Replace records by id, retaining historical study transcripts referenced by archived records.
+
   mkdirSync(outDir, { recursive: true });
   try {
     for (const def of CHECKS) {

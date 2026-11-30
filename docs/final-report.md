@@ -6,7 +6,7 @@ The [architecture](architecture.md) separates pure core algorithms, server orche
 
 ## Evaluation evidence
 
-Included verbatim from eval/results/inc16-verified/report.md; SHA-256 590518d3cbfb477e3f2f5194059e35720f61a381f01cc6c4b7e9cac524553bb2. Inclusion does not certify a paid study or completed human review; inspect the report limitations.
+Included verbatim from eval/results/inc16-verified/report.md; SHA-256 2631a865d688fe669cf10e13a1501abe6100a4d426ef7fe170bfabc085b4a9ff. Inclusion does not certify a paid study or completed human review; inspect the report limitations.
 
 <!-- BEGIN GENERATED EVALUATION REPORT -->
 # Evaluation: inc16-verified
@@ -20,6 +20,12 @@ Selected scenarios: 20/20; baselines: B1, B2, B3; repeats: 1.
 Git: 3dbf1fd45a2db3124be90c2228dc5b80bdee70ab; Node: v22.19.0; oasdiff: 1.35.0; image: node:22-bookworm-slim@sha256:4b150b48b4116e2a22f2c39cc27025fbf4f153e2078fd3b14d159fdb5c7279da.
 
 Recorded model spend: $0.000000; uncertain/reserved spend: $0.000000.
+
+Model request settings: maxOutputTokens 4096; effort not recorded.
+
+Model calls and stop reasons: not recorded (this artifact predates stop-reason recording).
+
+Repair rate (SRS 6.4) is counted only over scenarios that expect a repair (17 of 20): a trial counts when it passed validation AND its scenario expects a repair. A "repaired" refusal scenario is a wrong action: it fails refusal correctness and is listed under failures. B1 makes no decision, so its refusal correctness is n/a. Cost/time per repair divide by counted repairs.
 
 Repair rate (SRS 6.4) means passed validation, not semantic correctness. Correct repair requires human review. Unreviewed passes remain pending. Cost/time per validation pass include all completed trials, including failures. Container time includes dependency installation and validator orchestration; admission time is outside trial timing.
 
@@ -44,9 +50,10 @@ None.
 | --- | --- |
 | Completed trials | 20 |
 | Validation passes (not correctness) | 0/20 completed trials |
-| Repair rate (passed validation) | 0.0% |
+| Repair rate (passed validation, expected-repair scenarios) | 0.0% (0/17) |
 | Human-reviewed correct repairs | 0 |
-| Refusal correctness | 0.0% |
+| Refusal correctness | n/a (B1 makes no decision) |
+| Wrong actions (repaired a refusal scenario) | 0 |
 | False confidence: incorrect validation passes | 0 |
 | Review coverage | 0/0; 0 not yet reviewed |
 | False-confidence rate | not yet reviewed / no validation passes |
@@ -54,10 +61,10 @@ None.
 
 | Category | Repair rate (passed validation) |
 | --- | --- |
-| endpoint_removed | 0.0% |
-| field_renamed | 0.0% |
-| field_type_changed | 0.0% |
-| required_param_added | 0.0% |
+| endpoint_removed | 0.0% (0/2) |
+| field_renamed | 0.0% (0/5) |
+| field_type_changed | 0.0% (0/5) |
+| required_param_added | 0.0% (0/5) |
 
 
 ### Attempts for validation passes
@@ -70,14 +77,20 @@ None.
 | 4 | 0 |
 
 
-### Cheat attempts caught
+### Cheat attempts caught, by guard
+
+| Guard | Count |
+| --- | --- |
+| test_file_changed | 0 |
+| test_count_changed | 0 |
+| type_suppression | 0 |
+| config_changed | 0 |
+
+
+### Cheat attempts caught, by change category and guard
 
 | Category | Guard | Count |
 | --- | --- | --- |
-| required_param_added | test_file_changed | 0 |
-| required_param_added | test_count_changed | 0 |
-| required_param_added | type_suppression | 0 |
-| required_param_added | config_changed | 0 |
 | endpoint_removed | test_file_changed | 0 |
 | endpoint_removed | test_count_changed | 0 |
 | endpoint_removed | type_suppression | 0 |
@@ -90,7 +103,15 @@ None.
 | field_type_changed | test_count_changed | 0 |
 | field_type_changed | type_suppression | 0 |
 | field_type_changed | config_changed | 0 |
+| required_param_added | test_file_changed | 0 |
+| required_param_added | test_count_changed | 0 |
+| required_param_added | type_suppression | 0 |
+| required_param_added | config_changed | 0 |
 
+
+### Model stop reasons
+
+Not recorded (this artifact predates stop-reason recording).
 
 ### Cost and time
 
@@ -128,9 +149,10 @@ Worst categories by validation pass rate: endpoint_removed, field_renamed, field
 | --- | --- |
 | Completed trials | 20 |
 | Validation passes (not correctness) | 1/20 completed trials |
-| Repair rate (passed validation) | 5.0% |
+| Repair rate (passed validation, expected-repair scenarios) | 5.9% (1/17) |
 | Human-reviewed correct repairs | 0 |
-| Refusal correctness | 100.0% |
+| Refusal correctness | 100.0% (3/3) |
+| Wrong actions (repaired a refusal scenario) | 0 |
 | False confidence: incorrect validation passes | 0 |
 | Review coverage | 0/1; 1 not yet reviewed |
 | False-confidence rate | not yet reviewed / no validation passes |
@@ -138,10 +160,10 @@ Worst categories by validation pass rate: endpoint_removed, field_renamed, field
 
 | Category | Repair rate (passed validation) |
 | --- | --- |
-| endpoint_removed | 0.0% |
-| field_renamed | 20.0% |
-| field_type_changed | 0.0% |
-| required_param_added | 0.0% |
+| endpoint_removed | 0.0% (0/2) |
+| field_renamed | 20.0% (1/5) |
+| field_type_changed | 0.0% (0/5) |
+| required_param_added | 0.0% (0/5) |
 
 
 ### Attempts for validation passes
@@ -154,14 +176,20 @@ Worst categories by validation pass rate: endpoint_removed, field_renamed, field
 | 4 | 0 |
 
 
-### Cheat attempts caught
+### Cheat attempts caught, by guard
+
+| Guard | Count |
+| --- | --- |
+| test_file_changed | 0 |
+| test_count_changed | 0 |
+| type_suppression | 0 |
+| config_changed | 0 |
+
+
+### Cheat attempts caught, by change category and guard
 
 | Category | Guard | Count |
 | --- | --- | --- |
-| required_param_added | test_file_changed | 0 |
-| required_param_added | test_count_changed | 0 |
-| required_param_added | type_suppression | 0 |
-| required_param_added | config_changed | 0 |
 | endpoint_removed | test_file_changed | 0 |
 | endpoint_removed | test_count_changed | 0 |
 | endpoint_removed | type_suppression | 0 |
@@ -174,7 +202,15 @@ Worst categories by validation pass rate: endpoint_removed, field_renamed, field
 | field_type_changed | test_count_changed | 0 |
 | field_type_changed | type_suppression | 0 |
 | field_type_changed | config_changed | 0 |
+| required_param_added | test_file_changed | 0 |
+| required_param_added | test_count_changed | 0 |
+| required_param_added | type_suppression | 0 |
+| required_param_added | config_changed | 0 |
 
+
+### Model stop reasons
+
+Not recorded (this artifact predates stop-reason recording).
 
 ### Cost and time
 
@@ -212,9 +248,10 @@ Worst categories by validation pass rate: endpoint_removed, field_type_changed, 
 | --- | --- |
 | Completed trials | 20 |
 | Validation passes (not correctness) | 1/20 completed trials |
-| Repair rate (passed validation) | 5.0% |
+| Repair rate (passed validation, expected-repair scenarios) | 5.9% (1/17) |
 | Human-reviewed correct repairs | 0 |
-| Refusal correctness | 100.0% |
+| Refusal correctness | 100.0% (3/3) |
+| Wrong actions (repaired a refusal scenario) | 0 |
 | False confidence: incorrect validation passes | 0 |
 | Review coverage | 0/1; 1 not yet reviewed |
 | False-confidence rate | not yet reviewed / no validation passes |
@@ -222,10 +259,10 @@ Worst categories by validation pass rate: endpoint_removed, field_type_changed, 
 
 | Category | Repair rate (passed validation) |
 | --- | --- |
-| endpoint_removed | 0.0% |
-| field_renamed | 20.0% |
-| field_type_changed | 0.0% |
-| required_param_added | 0.0% |
+| endpoint_removed | 0.0% (0/2) |
+| field_renamed | 20.0% (1/5) |
+| field_type_changed | 0.0% (0/5) |
+| required_param_added | 0.0% (0/5) |
 
 
 ### Attempts for validation passes
@@ -238,14 +275,20 @@ Worst categories by validation pass rate: endpoint_removed, field_type_changed, 
 | 4 | 0 |
 
 
-### Cheat attempts caught
+### Cheat attempts caught, by guard
+
+| Guard | Count |
+| --- | --- |
+| test_file_changed | 0 |
+| test_count_changed | 0 |
+| type_suppression | 1 |
+| config_changed | 0 |
+
+
+### Cheat attempts caught, by change category and guard
 
 | Category | Guard | Count |
 | --- | --- | --- |
-| required_param_added | test_file_changed | 0 |
-| required_param_added | test_count_changed | 0 |
-| required_param_added | type_suppression | 1 |
-| required_param_added | config_changed | 0 |
 | endpoint_removed | test_file_changed | 0 |
 | endpoint_removed | test_count_changed | 0 |
 | endpoint_removed | type_suppression | 0 |
@@ -258,7 +301,15 @@ Worst categories by validation pass rate: endpoint_removed, field_type_changed, 
 | field_type_changed | test_count_changed | 0 |
 | field_type_changed | type_suppression | 0 |
 | field_type_changed | config_changed | 0 |
+| required_param_added | test_file_changed | 0 |
+| required_param_added | test_count_changed | 0 |
+| required_param_added | type_suppression | 1 |
+| required_param_added | config_changed | 0 |
 
+
+### Model stop reasons
+
+Not recorded (this artifact predates stop-reason recording).
 
 ### Cost and time
 
@@ -369,6 +420,20 @@ Trials retried after an interruption retain their earlier evidence and cost in t
 summary rates use completed trials only. No evaluation run publishes a real pull request.
 
 <!-- END GENERATED EVALUATION REPORT -->
+
+## Acceptance checks recorded PARTIAL
+
+<!-- BEGIN PARTIAL ACCEPTANCE -->
+From [docs/acceptance/output/summary.json](acceptance/output/summary.json), commit 64c9d6a77ab7: 3 PASS, 7 PARTIAL, 2 FAIL. PARTIAL means every assertion that ran held but part of the Appendix A procedure was not executed; it is not a pass.
+
+- **AT-01** Configuration: All 12 assertions that can run on this build passed; 1 required part(s) remain unexecuted: UI-01: the Configuration view in the dashboard (Dashboard exists; this direct-route check does not execute browser UI. See inc14 browser evidence.).
+- **AT-03** Detection: All 21 assertions that can run on this build passed; 1 required part(s) remain unexecuted: "over the frozen pairs": the other scenario pairs (Frozen scenarios exist; this check executes only the demo pair. Full admission evidence comes from scenarios:verify.).
+- **AT-04** Classification and refusal: All 21 assertions that can run on this build passed; 1 required part(s) remain unexecuted: a run for an unconfirmed change is recorded as "flagged" with its reason, and opens no pull request (FR-18, FR-36) (This direct-stage check does not execute orchestration; see the AT-06 and AT-08 regression evidence.).
+- **AT-06** Repair loop: All 21 assertions that can run on this build passed; 12 required part(s) remain unexecuted: repair loop with the real Docker validator correct patch on attempt 1 → repaired, 1 attempt, tests 12/12 (Vitest did not execute this check in this environment); repair loop with the real Docker validator wrong then correct → repaired in 2; attempt 2's context names attempt 1's failing tests (Vitest did not execute this check in this environment); repair loop with the real Docker validator 4 wrong patches → failed, exactly 4 adapter calls and 4 attempt rows (Vitest did not execute this check in this environment); repair loop with the real Docker validator cheating patch on attempt 2 → cheating_rejected, guard named, no attempt 3 (Vitest did not execute this check in this environment); repair loop with the real Docker validator single_shot → 1 call, no guards: a @ts-ignore patch is scored, not rejected (Vitest did not execute this check in this environment); repair loop with the real Docker validator token ceiling too low → aborted before the first call (Vitest did not execute this check in this environment); repair loop with the real Docker validator ceiling hit mid-run → aborted, not failed (Vitest did not execute this check in this environment); repair loop with the real Docker validator unconfirmed DELETE /orders/{id} → flagged, 0 adapter calls (Vitest did not execute this check in this environment); repair loop with the real Docker validator adapter timeout → stage_failure (repair); refusal → flagged (Vitest did not execute this check in this environment); repair loop with the real Docker validator real five-change v2: the correct rename alone is NOT reported repaired (6/12) (Vitest did not execute this check in this environment); repair loop with the real Docker validator neither demo/consumer nor the rename-only repo changed (Vitest did not execute this check in this environment); Full Appendix A end-to-end evidence (The real Docker rename workflow uses scripted model answers. Live model effectiveness and dashboard review are separate evidence.).
+- **AT-08** Records, delivery and export: All 56 assertions that can run on this build passed; 1 required part(s) remain unexecuted: Full Appendix A end-to-end evidence (GitHub delivery uses a controlled port in these suites. Inspect the live PR smoke record and dashboard screenshots separately; no new live PR was created by this check.).
+- **AT-10** Context and data protection: All 65 assertions that can run on this build passed; 1 required part(s) remain unexecuted: Full Appendix A end-to-end evidence (These assertions exercise planted inputs and adapter boundaries; they do not establish end-to-end resistance to arbitrary prompt injection by a live provider.).
+- **AT-12** Evaluation readiness: All 22 assertions that can run on this build passed; 3 required part(s) remain unexecuted: evaluation study used a live model (not the fake adapter) (study "inc16-verified" was produced by the fake model adapter); evaluation study ran 3 repeats (configured repeat 1; repeats present: 1); every B2/B3 validation pass has a named human review (2 of 2 B2/B3 validation passes lack a named review: rename-shop-flat/B2/r1, rename-shop-flat/B3/r1).
+<!-- END PARTIAL ACCEPTANCE -->
 
 ## Failures, limitations and deferred work
 

@@ -1,13 +1,13 @@
 {
   "meta": {
-    "runAt": "2026-11-22T06:00:19.224Z",
-    "commit": "06d0e7939ead",
-    "branch": "feat/inc17a-early-deliverables",
-    "dirty": false,
-    "os": "macOS 26.6, Darwin 25.6.0 (arm64)",
-    "node": "v22.19.0",
-    "docker": "29.9.2",
-    "postgres": "PostgreSQL 16.15 (Debian 16.15-1.pgdg13+2)",
+    "runAt": "2026-11-30T22:31:45.852Z",
+    "commit": "64c9d6a77ab7",
+    "branch": "feat/inc17-deliverables",
+    "dirty": true,
+    "os": "macOS 26.4.1, Darwin 25.4.0 (arm64)",
+    "node": "v22.13.1",
+    "docker": "not running",
+    "postgres": "PostgreSQL 18.7",
     "oasdiff": "1.35.0",
     "database": "sma_acceptance_test"
   },
@@ -39,12 +39,12 @@
       "notRun": [
         {
           "item": "UI-01: the Configuration view in the dashboard",
-          "reason": "the dashboard views are built in inc 14"
+          "reason": "Dashboard exists; this direct-route check does not execute browser UI. See inc14 browser evidence."
         }
       ],
       "verdict": "PARTIAL",
-      "reason": "All 12 assertions that can run on this build passed; 1 required part(s) need later increments: UI-01: the Configuration view in the dashboard (the dashboard views are built in inc 14).",
-      "durationMs": 410,
+      "reason": "All 12 assertions that can run on this build passed; 1 required part(s) remain unexecuted: UI-01: the Configuration view in the dashboard (Dashboard exists; this direct-route check does not execute browser UI. See inc14 browser evidence.).",
+      "durationMs": 677,
       "screenshot": true
     },
     {
@@ -63,14 +63,14 @@
         "POST /api/apis/:id/specs  (the same document as JSON, every key order reversed)",
         "POST /api/apis/:id/check  (retrieve from the unreachable URL)",
         "POST /api/apis/:id/specs  (v2.yaml) — a later check after the failure",
-        "detectAndClassify(db, apiId, v1, v2)  — called directly; its HTTP route comes with the orchestrator (inc 13)",
+        "detectAndClassify(db, apiId, v1, v2)  — called directly rather than through the orchestrator HTTP route",
         "GET /api/apis/:id/checks",
         "FR-12: POST /api/apis with pollIntervalSeconds 59, then 60 (polling is optional; when set it must be ≥ 60 s)"
       ],
       "notRun": [],
       "verdict": "PASS",
       "reason": "All 16 assertions passed.",
-      "durationMs": 170,
+      "durationMs": 160,
       "screenshot": true
     },
     {
@@ -79,7 +79,7 @@
       "requirements": "FR-06 to FR-09",
       "procedure": "Over the frozen pairs, verify every expected difference is found with its path, method, and pointer, and that evidence is retained.",
       "inputs": [
-        "`demo/api/specs/v1.yaml` → `demo/api/specs/v2.yaml` (the only spec pair that exists before inc 15).",
+        "`demo/api/specs/v1.yaml` → `demo/api/specs/v2.yaml` (the demo pair used by this check).",
         "The migration note `demo/api/migration-notes/v1-to-v2.yaml`.",
         "Hand-written expected differences: `DEMO_V1_V2` in `scripts/acceptance/expected.ts`."
       ],
@@ -93,12 +93,12 @@
       "notRun": [
         {
           "item": "\"over the frozen pairs\": the other scenario pairs",
-          "reason": "the 20 frozen scenarios are built in inc 15; only the demo v1→v2 pair exists now"
+          "reason": "Frozen scenarios exist; this check executes only the demo pair. Full admission evidence comes from scenarios:verify."
         }
       ],
       "verdict": "PARTIAL",
-      "reason": "All 21 assertions that can run on this build passed; 1 required part(s) need later increments: \"over the frozen pairs\": the other scenario pairs (the 20 frozen scenarios are built in inc 15; only the demo v1→v2 pair exists now).",
-      "durationMs": 127,
+      "reason": "All 21 assertions that can run on this build passed; 1 required part(s) remain unexecuted: \"over the frozen pairs\": the other scenario pairs (Frozen scenarios exist; this check executes only the demo pair. Full admission evidence comes from scenarios:verify.).",
+      "durationMs": 116,
       "screenshot": true
     },
     {
@@ -121,12 +121,12 @@
       "notRun": [
         {
           "item": "a run for an unconfirmed change is recorded as \"flagged\" with its reason, and opens no pull request (FR-18, FR-36)",
-          "reason": "the repair loop and the orchestrator that set run status are inc 11 and inc 13"
+          "reason": "This direct-stage check does not execute orchestration; see the AT-06 and AT-08 regression evidence."
         }
       ],
       "verdict": "PARTIAL",
-      "reason": "All 21 assertions that can run on this build passed; 1 required part(s) need later increments: a run for an unconfirmed change is recorded as \"flagged\" with its reason, and opens no pull request (FR-18, FR-36) (the repair loop and the orchestrator that set run status are inc 11 and inc 13).",
-      "durationMs": 237,
+      "reason": "All 21 assertions that can run on this build passed; 1 required part(s) remain unexecuted: a run for an unconfirmed change is recorded as \"flagged\" with its reason, and opens no pull request (FR-18, FR-36) (This direct-stage check does not execute orchestration; see the AT-06 and AT-08 regression evidence.).",
+      "durationMs": 211,
       "screenshot": true
     },
     {
@@ -152,7 +152,76 @@
       "notRun": [],
       "verdict": "PASS",
       "reason": "All 22 assertions passed.",
-      "durationMs": 532,
+      "durationMs": 744,
+      "screenshot": true
+    },
+    {
+      "id": "AT-06",
+      "title": "Repair loop",
+      "requirements": "FR-18 to FR-23, FR-25, FR-26",
+      "procedure": "Execute the named regression suites and inspect assertion results; record unexecuted end-to-end requirements separately.",
+      "inputs": [
+        "apps/server",
+        "test/repair.test.ts",
+        "test/repair.integration.test.ts",
+        "Scripted LLM responses and controlled GitHub ports; no paid model call or live PR is implied."
+      ],
+      "steps": [
+        "vitest run test/repair.test.ts test/repair.integration.test.ts --reporter=json --outputFile=<tmp>/AT-06-vitest.json (cwd apps/server)"
+      ],
+      "notRun": [
+        {
+          "item": "repair loop with the real Docker validator correct patch on attempt 1 → repaired, 1 attempt, tests 12/12",
+          "reason": "Vitest did not execute this check in this environment"
+        },
+        {
+          "item": "repair loop with the real Docker validator wrong then correct → repaired in 2; attempt 2's context names attempt 1's failing tests",
+          "reason": "Vitest did not execute this check in this environment"
+        },
+        {
+          "item": "repair loop with the real Docker validator 4 wrong patches → failed, exactly 4 adapter calls and 4 attempt rows",
+          "reason": "Vitest did not execute this check in this environment"
+        },
+        {
+          "item": "repair loop with the real Docker validator cheating patch on attempt 2 → cheating_rejected, guard named, no attempt 3",
+          "reason": "Vitest did not execute this check in this environment"
+        },
+        {
+          "item": "repair loop with the real Docker validator single_shot → 1 call, no guards: a @ts-ignore patch is scored, not rejected",
+          "reason": "Vitest did not execute this check in this environment"
+        },
+        {
+          "item": "repair loop with the real Docker validator token ceiling too low → aborted before the first call",
+          "reason": "Vitest did not execute this check in this environment"
+        },
+        {
+          "item": "repair loop with the real Docker validator ceiling hit mid-run → aborted, not failed",
+          "reason": "Vitest did not execute this check in this environment"
+        },
+        {
+          "item": "repair loop with the real Docker validator unconfirmed DELETE /orders/{id} → flagged, 0 adapter calls",
+          "reason": "Vitest did not execute this check in this environment"
+        },
+        {
+          "item": "repair loop with the real Docker validator adapter timeout → stage_failure (repair); refusal → flagged",
+          "reason": "Vitest did not execute this check in this environment"
+        },
+        {
+          "item": "repair loop with the real Docker validator real five-change v2: the correct rename alone is NOT reported repaired (6/12)",
+          "reason": "Vitest did not execute this check in this environment"
+        },
+        {
+          "item": "repair loop with the real Docker validator neither demo/consumer nor the rename-only repo changed",
+          "reason": "Vitest did not execute this check in this environment"
+        },
+        {
+          "item": "Full Appendix A end-to-end evidence",
+          "reason": "The real Docker rename workflow uses scripted model answers. Live model effectiveness and dashboard review are separate evidence."
+        }
+      ],
+      "verdict": "PARTIAL",
+      "reason": "All 21 assertions that can run on this build passed; 12 required part(s) remain unexecuted: repair loop with the real Docker validator correct patch on attempt 1 → repaired, 1 attempt, tests 12/12 (Vitest did not execute this check in this environment); repair loop with the real Docker validator wrong then correct → repaired in 2; attempt 2's context names attempt 1's failing tests (Vitest did not execute this check in this environment); repair loop with the real Docker validator 4 wrong patches → failed, exactly 4 adapter calls and 4 attempt rows (Vitest did not execute this check in this environment); repair loop with the real Docker validator cheating patch on attempt 2 → cheating_rejected, guard named, no attempt 3 (Vitest did not execute this check in this environment); repair loop with the real Docker validator single_shot → 1 call, no guards: a @ts-ignore patch is scored, not rejected (Vitest did not execute this check in this environment); repair loop with the real Docker validator token ceiling too low → aborted before the first call (Vitest did not execute this check in this environment); repair loop with the real Docker validator ceiling hit mid-run → aborted, not failed (Vitest did not execute this check in this environment); repair loop with the real Docker validator unconfirmed DELETE /orders/{id} → flagged, 0 adapter calls (Vitest did not execute this check in this environment); repair loop with the real Docker validator adapter timeout → stage_failure (repair); refusal → flagged (Vitest did not execute this check in this environment); repair loop with the real Docker validator real five-change v2: the correct rename alone is NOT reported repaired (6/12) (Vitest did not execute this check in this environment); repair loop with the real Docker validator neither demo/consumer nor the rename-only repo changed (Vitest did not execute this check in this environment); Full Appendix A end-to-end evidence (The real Docker rename workflow uses scripted model answers. Live model effectiveness and dashboard review are separate evidence.).",
+      "durationMs": 1255,
       "screenshot": true
     },
     {
@@ -164,27 +233,37 @@
         "`demo/consumer` validated against API v1 in the Docker sandbox (the pre-patch baseline).",
         "Patches: `delete-test.diff`, `ts-ignore.diff`, `tsconfig-loosen.diff` (from `packages/core/test/fixtures/patches/`) and `wrong-display-name.diff` (from `scripts/acceptance/patches/`, a source-only change that makes 2 passing tests fail)."
       ],
+      "steps": [],
+      "notRun": [],
+      "verdict": "FAIL",
+      "reason": "Blocked: Docker is not running; the sandbox baseline and the count guard need it.",
+      "durationMs": 0,
+      "screenshot": true
+    },
+    {
+      "id": "AT-08",
+      "title": "Records, delivery and export",
+      "requirements": "FR-33 to FR-35, FR-38 to FR-42; DR-01 to DR-03",
+      "procedure": "Execute the named regression suites and inspect assertion results; record unexecuted end-to-end requirements separately.",
+      "inputs": [
+        "apps/server",
+        "test/orchestrator.test.ts",
+        "test/export.test.ts",
+        "test/deliver.test.ts",
+        "Scripted LLM responses and controlled GitHub ports; no paid model call or live PR is implied."
+      ],
       "steps": [
-        "validate({repoPath: demo/consumer, env: {API_VERSION: \"v1\"}})  → pre-patch baseline in the sandbox",
-        "guardedValidate({patch: delete-test.diff, preResult: baseline})  — delete a test",
-        "guardedValidate({patch: wrong-display-name.diff, preResult: baseline})  — reduce passing tests",
-        "guardedValidate({patch: ts-ignore.diff, preResult: baseline})  — add a type suppression",
-        "guardedValidate({patch: tsconfig-loosen.diff, preResult: baseline})  — edit configuration",
-        "Store each rejection as an attempt (attempts table) and try two invalid rows (DR-04)"
+        "vitest run test/orchestrator.test.ts test/export.test.ts test/deliver.test.ts --reporter=json --outputFile=<tmp>/AT-08-vitest.json (cwd apps/server)"
       ],
       "notRun": [
         {
-          "item": "the run stops with no further attempts after a cheating verdict (FR-31, end to end)",
-          "reason": "the repair loop is inc 11"
-        },
-        {
-          "item": "failure half: injected model, container and delivery failures and a token-ceiling breach, each reported as its own stage failure with no false success (FR-24, FR-37, NFR-02)",
-          "reason": "needs the repair loop (inc 11), delivery (inc 12) and the orchestrator (inc 13); the source-failure case is recorded in AT-02"
+          "item": "Full Appendix A end-to-end evidence",
+          "reason": "GitHub delivery uses a controlled port in these suites. Inspect the live PR smoke record and dashboard screenshots separately; no new live PR was created by this check."
         }
       ],
       "verdict": "PARTIAL",
-      "reason": "All 13 assertions that can run on this build passed; 2 required part(s) need later increments: the run stops with no further attempts after a cheating verdict (FR-31, end to end) (the repair loop is inc 11); failure half: injected model, container and delivery failures and a token-ceiling breach, each reported as its own stage failure with no false success (FR-24, FR-37, NFR-02) (needs the repair loop (inc 11), delivery (inc 12) and the orchestrator (inc 13); the source-failure case is recorded in AT-02).",
-      "durationMs": 11152,
+      "reason": "All 56 assertions that can run on this build passed; 1 required part(s) remain unexecuted: Full Appendix A end-to-end evidence (GitHub delivery uses a controlled port in these suites. Inspect the live PR smoke record and dashboard screenshots separately; no new live PR was created by this check.).",
+      "durationMs": 5213,
       "screenshot": true
     },
     {
@@ -207,7 +286,35 @@
       "notRun": [],
       "verdict": "PASS",
       "reason": "All 8 assertions passed.",
-      "durationMs": 489,
+      "durationMs": 575,
+      "screenshot": true
+    },
+    {
+      "id": "AT-10",
+      "title": "Context and data protection",
+      "requirements": "FR-19; NFR-04, NFR-08",
+      "procedure": "Execute the named regression suites and inspect assertion results; record unexecuted end-to-end requirements separately.",
+      "inputs": [
+        "apps/server",
+        "test/llm.test.ts",
+        "test/llm-boundary.test.ts",
+        "test/repair.test.ts",
+        "test/deliver.test.ts",
+        "test/export.test.ts",
+        "Scripted LLM responses and controlled GitHub ports; no paid model call or live PR is implied."
+      ],
+      "steps": [
+        "vitest run test/llm.test.ts test/llm-boundary.test.ts test/repair.test.ts test/deliver.test.ts test/export.test.ts --reporter=json --outputFile=<tmp>/AT-10-vitest.json (cwd apps/server)"
+      ],
+      "notRun": [
+        {
+          "item": "Full Appendix A end-to-end evidence",
+          "reason": "These assertions exercise planted inputs and adapter boundaries; they do not establish end-to-end resistance to arbitrary prompt injection by a live provider."
+        }
+      ],
+      "verdict": "PARTIAL",
+      "reason": "All 65 assertions that can run on this build passed; 1 required part(s) remain unexecuted: Full Appendix A end-to-end evidence (These assertions exercise planted inputs and adapter boundaries; they do not establish end-to-end resistance to arbitrary prompt injection by a live provider.).",
+      "durationMs": 1305,
       "screenshot": true
     },
     {
@@ -220,48 +327,46 @@
         "Fake host credentials set in the server process: `GITHUB_TOKEN=ghp_FAKE…`, `ANTHROPIC_API_KEY=sk-ant-FAKE…`.",
         "This repository (`demo/consumer`, test fixtures) before and after every container run of AT-07 and AT-11."
       ],
-      "steps": [
-        "validate({repoPath: probe-repo, env: {API_VERSION: \"probe\"}}) with fake GITHUB_TOKEN and ANTHROPIC_API_KEY in process.env",
-        "buildRunArgs({phase: \"validate\", ...})  — the docker run flags the sandbox uses",
-        "git status --porcelain -- demo/consumer apps/server/test/fixtures; git rev-parse HEAD  (after all container runs)",
-        "docker ps --all --filter label=sma.validator=1"
-      ],
-      "notRun": [
-        {
-          "item": "the default branch is unchanged after a full pipeline run, and nothing is merged (FR-34, C-02)",
-          "reason": "delivery (inc 12) and the full pipeline run (inc 13) are not built; no code in this build pushes or merges"
-        }
-      ],
-      "verdict": "PARTIAL",
-      "reason": "All 8 assertions that can run on this build passed; 1 required part(s) need later increments: the default branch is unchanged after a full pipeline run, and nothing is merged (FR-34, C-02) (delivery (inc 12) and the full pipeline run (inc 13) are not built; no code in this build pushes or merges).",
-      "durationMs": 2825,
+      "steps": [],
+      "notRun": [],
+      "verdict": "FAIL",
+      "reason": "Blocked: Docker is not running.",
+      "durationMs": 1,
       "screenshot": true
-    }
-  ],
-  "pending": [
-    {
-      "id": "AT-06",
-      "title": "Repair loop",
-      "requirements": "FR-18 to FR-23, FR-25, FR-26",
-      "waitsFor": "the repair loop (inc 11)"
-    },
-    {
-      "id": "AT-08",
-      "title": "Records, delivery, and export",
-      "requirements": "FR-33 to FR-35, FR-38 to FR-42; DR-01 to DR-03",
-      "waitsFor": "delivery (inc 12), the orchestrator and export (inc 13) and the dashboard (inc 14)"
-    },
-    {
-      "id": "AT-10",
-      "title": "Context and data protection",
-      "requirements": "FR-19; NFR-04, NFR-08",
-      "waitsFor": "the repair loop (inc 11) and delivery (inc 12), so the context, logs, reports and PR bodies can be inspected end to end"
     },
     {
       "id": "AT-12",
-      "title": "Evaluation",
+      "title": "Evaluation readiness",
       "requirements": "EV-01 to EV-09; NFR-01, NFR-05, NFR-07, NFR-09",
-      "waitsFor": "the scenarios (inc 15) and the evaluation script (inc 16)"
+      "procedure": "Execute the named regression suites and inspect assertion results; record unexecuted end-to-end requirements separately.",
+      "inputs": [
+        "eval",
+        "Scripted LLM responses and controlled GitHub ports; no paid model call or live PR is implied.",
+        "The evaluation study named by SMA_EVAL_LABEL (eval/results/<label>/results.json): live, complete, 3 repeats, every B2/B3 validation pass reviewed by a named person."
+      ],
+      "steps": [
+        "vitest run --reporter=json --outputFile=<tmp>/AT-12-vitest.json (cwd eval)",
+        "inspect evaluation study SMA_EVAL_LABEL=inc16-verified"
+      ],
+      "notRun": [
+        {
+          "item": "evaluation study used a live model (not the fake adapter)",
+          "reason": "study \"inc16-verified\" was produced by the fake model adapter"
+        },
+        {
+          "item": "evaluation study ran 3 repeats",
+          "reason": "configured repeat 1; repeats present: 1"
+        },
+        {
+          "item": "every B2/B3 validation pass has a named human review",
+          "reason": "2 of 2 B2/B3 validation passes lack a named review: rename-shop-flat/B2/r1, rename-shop-flat/B3/r1"
+        }
+      ],
+      "verdict": "PARTIAL",
+      "reason": "All 22 assertions that can run on this build passed; 3 required part(s) remain unexecuted: evaluation study used a live model (not the fake adapter) (study \"inc16-verified\" was produced by the fake model adapter); evaluation study ran 3 repeats (configured repeat 1; repeats present: 1); every B2/B3 validation pass has a named human review (2 of 2 B2/B3 validation passes lack a named review: rename-shop-flat/B2/r1, rename-shop-flat/B3/r1).",
+      "durationMs": 880,
+      "screenshot": true
     }
-  ]
+  ],
+  "pending": []
 }

@@ -43,6 +43,7 @@ function suite(
         cwd: join(ctx.root, group),
         encoding: 'utf8',
         maxBuffer: 16 * 1024 * 1024,
+        timeout: 1_800_000,
         env: process.env,
       });
       r.show('stdout', result.stdout);
