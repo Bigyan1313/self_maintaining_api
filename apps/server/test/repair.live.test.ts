@@ -1,8 +1,11 @@
 /**
  * LIVE repair (AT-06): the real model repairs the demo `field_renamed` change end to end, on the
- * rename-only consumer, with the real Docker validator. Skipped unless ANTHROPIC_API_KEY (and
- * LLM_MODEL) are set and Docker is running. It costs real money: a few cents at most, since the
- * token ceiling is 60,000 tokens.
+ * rename-only consumer, with the real Docker validator. It costs real money: a few cents at most,
+ * since the token ceiling is 60,000 tokens.
+ *
+ * Opt-in only: runs when `SMA_LIVE_TESTS=1` is set AND ANTHROPIC_API_KEY and LLM_MODEL are set AND
+ * Docker is running. Credentials in `.env` alone never trigger it, so a plain `npm test` makes no
+ * paid call. Run it with `SMA_LIVE_TESTS=1 npm test -w @sma/server -- test/repair.live.test.ts`.
  */
 import { rm } from 'node:fs/promises';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -21,11 +24,15 @@ import {
 } from './repair-helpers.js';
 
 loadRootEnv();
+const optedIn = process.env.SMA_LIVE_TESTS === '1';
 const live =
+  optedIn &&
   Boolean(process.env.ANTHROPIC_API_KEY?.trim() && process.env.LLM_MODEL?.trim()) &&
   (await dockerServerVersion()) !== null;
 if (!live)
-  console.warn('[repair] SKIPPING live model test: needs ANTHROPIC_API_KEY, LLM_MODEL and Docker.');
+  console.warn(
+    '[repair] SKIPPING live model test: needs SMA_LIVE_TESTS=1, ANTHROPIC_API_KEY, LLM_MODEL and Docker.',
+  );
 
 describe.skipIf(!live)('live repair of the demo field rename', () => {
   let client: ReturnType<typeof openTestDb>;

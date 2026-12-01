@@ -3,8 +3,8 @@
 $ POST /api/apis {name: "demo-shop-at03", specText: v1}, then POST /api/apis/:id/specs (v2)
 versions:
     {
-      "v1": "e785ff53-1b19-4fe1-a061-5c4d49bfdc74",
-      "v2": "721cf378-a9cd-4324-9616-78cfe34111ec",
+      "v1": "0f60c026-97b0-4a95-be59-fc5a4643ddfa",
+      "v2": "7d21e7fb-7689-4c38-89fa-f3efe601ce83",
       "outcome": "changed"
     }
 
@@ -44,17 +44,17 @@ $ Compare with the 9 hand-written expected differences; check each pointer again
 $ GET /api/changes?apiId=<id>  (the stored rows, as the dashboard will read them)
 stored changes:
     [
-      "GET /customers/{id} | Safe | Other change | Mapping unconfirmed",
+      "DELETE /orders/{id} | Breaking | Endpoint removed | Mapping unconfirmed",
+      "GET /orders/{id} | Breaking | Field type changed | Mapping confirmed",
       "GET /orders/{id} | Safe | Other change | Mapping unconfirmed",
       "GET /orders | Breaking | Required parameter added | Mapping confirmed",
-      "GET /orders/{id} | Breaking | Field type changed | Mapping confirmed",
+      "GET /invoices/{orderId} | Safe | Other change | Mapping unconfirmed",
       "GET /orders/{id}/invoice | Breaking | Endpoint removed | Mapping confirmed",
       "GET /customers/{id} | Breaking | Field renamed | Mapping confirmed",
-      "GET /invoices/{orderId} | Safe | Other change | Mapping unconfirmed",
-      "DELETE /orders/{id} | Breaking | Endpoint removed | Mapping unconfirmed",
+      "GET /customers/{id} | Safe | Other change | Mapping unconfirmed",
       "GET /customers/{id} | Safe | Other change | Mapping unconfirmed"
     ]
   ✓ every stored change keeps its pointer and before/after evidence (FR-08)  → 9
-  – NOT RUN: "over the frozen pairs": the other scenario pairs (the 20 frozen scenarios are built in inc 15; only the demo v1→v2 pair exists now)
+  – NOT RUN: "over the frozen pairs": the other scenario pairs (Frozen scenarios exist; this check executes only the demo pair. Full admission evidence comes from scenarios:verify.)
 
-RESULT AT-03: PARTIAL — All 21 assertions that can run on this build passed; 1 required part(s) need later increments: "over the frozen pairs": the other scenario pairs (the 20 frozen scenarios are built in inc 15; only the demo v1→v2 pair exists now).
+RESULT AT-03: PARTIAL — All 21 assertions that can run on this build passed; 1 required part(s) remain unexecuted: "over the frozen pairs": the other scenario pairs (Frozen scenarios exist; this check executes only the demo pair. Full admission evidence comes from scenarios:verify.).

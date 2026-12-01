@@ -108,7 +108,7 @@ export function renderRecord(rec: CheckRecord, meta: RunMeta): string {
     '',
     ...(rec.screenshot
       ? [
-          `Terminal screenshot (the transcript rendered as a terminal window; dashboard screenshots come with inc 14):`,
+          `Terminal screenshot (the transcript rendered as a terminal window; browser screenshots are recorded separately under screenshots/inc14):`,
           '',
           `![${rec.id} terminal output](screenshots/${rec.id}.png)`,
           '',
@@ -163,7 +163,7 @@ export function renderReadme(
     '',
     '- **PASS**: every part of the SRS procedure ran and every assertion held.',
     '- **PARTIAL**: every assertion that can run on this build held, but part of the procedure',
-    '  needs an increment that is not built yet. The record lists exactly which part.',
+    '  was not executed by this check. The record lists exactly which part.',
     '- **FAIL**: an assertion did not hold, or the check could not run.',
     '',
     `Last run: ${meta.runAt}, ${buildLine(meta)}.`,
@@ -177,7 +177,7 @@ export function renderReadme(
     '',
     'Re-run everything with `npm run acceptance`. It needs Docker (for the sandbox), PostgreSQL',
     '(`npm run db:up`), and oasdiff 1.35.0. It drops and re-creates the `sma_acceptance_test`',
-    'database, never the development database. Outputs go to [output/](output/) and terminal',
+    'database; regression suites also reset `sma_test`, never the development database. Outputs go to [output/](output/) and terminal',
     'screenshots to [screenshots/](screenshots/).',
     '',
   ].join('\n');

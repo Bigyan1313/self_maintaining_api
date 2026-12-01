@@ -82,6 +82,6 @@ target "full_name": HTTP 200:
       "confirmedBy": "acceptance script (acting as the reviewer)"
     }
   ✓ an explicit confirmation that matches the evidence is stored with source "human" and the confirmer  → human
-  – NOT RUN: a run for an unconfirmed change is recorded as "flagged" with its reason, and opens no pull request (FR-18, FR-36) (the repair loop and the orchestrator that set run status are inc 11 and inc 13)
+  – NOT RUN: a run for an unconfirmed change is recorded as "flagged" with its reason, and opens no pull request (FR-18, FR-36) (This direct-stage check does not execute orchestration; see the AT-06 and AT-08 regression evidence.)
 
-RESULT AT-04: PARTIAL — All 21 assertions that can run on this build passed; 1 required part(s) need later increments: a run for an unconfirmed change is recorded as "flagged" with its reason, and opens no pull request (FR-18, FR-36) (the repair loop and the orchestrator that set run status are inc 11 and inc 13).
+RESULT AT-04: PARTIAL — All 21 assertions that can run on this build passed; 1 required part(s) remain unexecuted: a run for an unconfirmed change is recorded as "flagged" with its reason, and opens no pull request (FR-18, FR-36) (This direct-stage check does not execute orchestration; see the AT-06 and AT-08 regression evidence.).

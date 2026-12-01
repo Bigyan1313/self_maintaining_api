@@ -1,0 +1,43 @@
+# AT-12 Evaluation readiness  (EV-01 to EV-09; NFR-01, NFR-05, NFR-07, NFR-09)
+
+$ vitest run --reporter=json --outputFile=<tmp>/AT-12-vitest.json (cwd eval)
+stdout:
+    JSON report written to <tmp>/AT-12-vitest.json
+    
+stderr: 
+  ✓ test process exited successfully  → 0
+  ✓ at least one test assertion passed  → 19
+  ✓ evaluation orchestration and artifacts scrubs credential values before the file and database mirror  → passed
+  ✓ evaluation orchestration and artifacts runs identical matrices three times and checkpoints while still partial  → passed
+  ✓ evaluation orchestration and artifacts retains work after a killed trial and resumes without rerunning completed trials  → passed
+  ✓ evaluation orchestration and artifacts records exclusion reasons and never runs excluded inputs  → passed
+  ✓ evaluation orchestration and artifacts stops on signals or container errors and preserves incomplete trial evidence  → passed
+  ✓ evaluation orchestration and artifacts refuses changed inputs on resume even when their trial is already complete  → passed
+  ✓ evaluation orchestration and artifacts writes the file before a failing mirror; reload and report use exactly that snapshot  → passed
+  ✓ evaluation orchestration and artifacts prints unreviewed passes as pending, then updates false confidence on review  → passed
+  ✓ evaluation orchestration and artifacts shows repair-rate denominators, B1 refusal n/a, wrong actions, cheats by category and stop reasons  → passed
+  ✓ evaluation orchestration and artifacts defaults to a $50 budget and estimates with the configured output limit  → passed
+  ✓ evaluation orchestration and artifacts validates CLI choices and never implies paid authorization  → passed
+  ✓ cost guard bounds bytes plus protocol allowance and output tokens  → passed
+  ✓ cost guard blocks before a provider call that could exceed the budget  → passed
+  ✓ cost guard reserves before calling and settles known usage while retaining uncertain requests  → passed
+  ✓ cost guard counts every call by stop reason and max_tokens stops separately  → passed
+  ✓ materializes exactly the frozen commit and never changes the source  → passed
+  ✓ maps real parser detail identities without reading ground truth  → passed
+  ✓ excludes a modified frozen hash before any container/model execution  → passed
+  ✓ stops container timeouts/errors before B3 can make another model call  → passed
+
+$ inspect evaluation study SMA_EVAL_LABEL=inc16-verified
+study:
+    {
+      "path": "eval/results/inc16-verified/results.json",
+      "sha256": "46455ad062353882eca63c416d443ea298afd9947596b9a78e6bbf8e81d153e3",
+      "gitCommit": "3dbf1fd45a2db3124be90c2228dc5b80bdee70ab",
+      "modelId": "FakeLlmAdapter"
+    }
+  ✓ evaluation study is complete (all scenarios and baselines B1, B2, B3)
+  – NOT RUN: evaluation study used a live model (not the fake adapter) (study "inc16-verified" was produced by the fake model adapter)
+  – NOT RUN: evaluation study ran 3 repeats (configured repeat 1; repeats present: 1)
+  – NOT RUN: every B2/B3 validation pass has a named human review (2 of 2 B2/B3 validation passes lack a named review: rename-shop-flat/B2/r1, rename-shop-flat/B3/r1)
+
+RESULT AT-12: PARTIAL — All 22 assertions that can run on this build passed; 3 required part(s) remain unexecuted: evaluation study used a live model (not the fake adapter) (study "inc16-verified" was produced by the fake model adapter); evaluation study ran 3 repeats (configured repeat 1; repeats present: 1); every B2/B3 validation pass has a named human review (2 of 2 B2/B3 validation passes lack a named review: rename-shop-flat/B2/r1, rename-shop-flat/B3/r1).

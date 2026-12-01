@@ -3,42 +3,43 @@
 $ POST /api/apis  {name: "demo-shop-at02", specSourceUrl: "http://127.0.0.1:1/openapi.yaml"}
 HTTP 201:
     {
-      "id": "18e32635-34df-4400-9c63-57e72ca3f2ae",
+      "id": "b63ad2d0-07b9-4953-9e46-85200827cf42",
       "name": "demo-shop-at02",
       "specSourceUrl": "http://127.0.0.1:1/openapi.yaml",
       "pollIntervalSeconds": null,
       "baselineVersionId": null,
-      "createdAt": "2026-11-22T06:00:19.678Z"
+      "createdAt": "2026-11-30T22:31:46.619Z"
     }
 
 $ POST /api/apis/:id/specs  (v1.yaml, content-type application/yaml)
 HTTP 200:
     {
       "check": {
-        "id": "bd9b6098-f677-47dc-8692-8bb4742f8efd",
-        "apiId": "18e32635-34df-4400-9c63-57e72ca3f2ae",
-        "startedAt": "2026-11-22T06:00:19.683Z",
-        "finishedAt": "2026-11-22T06:00:19.712Z",
+        "id": "37fddedd-45c1-4b9d-ac3a-3d82569b1af6",
+        "apiId": "b63ad2d0-07b9-4953-9e46-85200827cf42",
+        "startedAt": "2026-11-30T22:31:46.621Z",
+        "finishedAt": "2026-11-30T22:31:46.653Z",
         "outcome": {
           "value": "baseline_established",
           "label": "Baseline established"
         },
-        "specVersionId": "14cd1e4f-bbd2-4e39-8b2f-049600b47daa",
-        "errorDetail": null
+        "specVersionId": "c323ec92-f384-4b35-89a6-9f382e46190f",
+        "errorDetail": null,
+        "failureStage": null
       },
-      "baselineVersionId": "14cd1e4f-bbd2-4e39-8b2f-049600b47daa",
+      "baselineVersionId": "c323ec92-f384-4b35-89a6-9f382e46190f",
       "sourceMode": {
         "value": "uploaded",
         "label": "Uploaded"
       }
     }
   ✓ outcome is "baseline_established" (FR-04)  → baseline_established
-  ✓ the API baseline now points to this version  → 14cd1e4f-bbd2-4e39-8b2f-049600b47daa
+  ✓ the API baseline now points to this version  → c323ec92-f384-4b35-89a6-9f382e46190f
 stored spec_versions row (FR-03):
     {
       "sourceMode": "uploaded",
       "sourceIdentifier": "upload",
-      "retrievedAt": "2026-11-22T06:00:19.705Z",
+      "retrievedAt": "2026-11-30T22:31:46.650Z",
       "contentSha256": "a9409fde7fb4ef8384bec27da4cbafcf1650f0b355988a606a64fc23a1e75e51"
     }
   ✓ stored as normalized JSON with source, time and SHA-256 (FR-03)  → upload
@@ -47,16 +48,17 @@ stored spec_versions row (FR-03):
 $ POST /api/apis/:id/specs  (the same document as JSON, every key order reversed)
 HTTP 200:
     {
-      "id": "bfdb647f-4021-4d10-b61b-2cbeb8bff4d1",
-      "apiId": "18e32635-34df-4400-9c63-57e72ca3f2ae",
-      "startedAt": "2026-11-22T06:00:19.720Z",
-      "finishedAt": "2026-11-22T06:00:19.745Z",
+      "id": "ad34b1f9-f3e0-439c-a88a-bb601d7eb6cf",
+      "apiId": "b63ad2d0-07b9-4953-9e46-85200827cf42",
+      "startedAt": "2026-11-30T22:31:46.660Z",
+      "finishedAt": "2026-11-30T22:31:46.688Z",
       "outcome": {
         "value": "no_change",
         "label": "No change"
       },
-      "specVersionId": "14cd1e4f-bbd2-4e39-8b2f-049600b47daa",
-      "errorDetail": null
+      "specVersionId": "c323ec92-f384-4b35-89a6-9f382e46190f",
+      "errorDetail": null,
+      "failureStage": null
     }
   ✓ outcome is "no_change"  → no_change
   ✓ no second version was stored (FR-05)  → 1
@@ -65,18 +67,22 @@ $ POST /api/apis/:id/check  (retrieve from the unreachable URL)
 HTTP 422:
     {
       "check": {
-        "id": "caaab8d4-0f20-4a18-89ef-29709e7d134e",
-        "apiId": "18e32635-34df-4400-9c63-57e72ca3f2ae",
-        "startedAt": "2026-11-22T06:00:19.749Z",
-        "finishedAt": "2026-11-22T06:00:19.757Z",
+        "id": "fecfd28f-73ca-4677-83d8-7c6e705a5402",
+        "apiId": "b63ad2d0-07b9-4953-9e46-85200827cf42",
+        "startedAt": "2026-11-30T22:31:46.690Z",
+        "finishedAt": "2026-11-30T22:31:46.698Z",
         "outcome": {
           "value": "failed",
           "label": "Check failed"
         },
         "specVersionId": null,
-        "errorDetail": "unreachable: Cannot retrieve specification"
+        "errorDetail": "unreachable: Cannot retrieve specification",
+        "failureStage": {
+          "value": "ingest",
+          "label": "Ingest"
+        }
       },
-      "baselineVersionId": "14cd1e4f-bbd2-4e39-8b2f-049600b47daa",
+      "baselineVersionId": "c323ec92-f384-4b35-89a6-9f382e46190f",
       "sourceMode": {
         "value": "retrieved",
         "label": "Retrieved from URL"
@@ -84,27 +90,28 @@ HTTP 422:
     }
   ✓ reported as a failed check (422), not as "no change" (FR-11)  → failed
   ✓ the failure has an error detail  → unreachable: Cannot retrieve specification
-  ✓ the baseline is unchanged after the failure  → 14cd1e4f-bbd2-4e39-8b2f-049600b47daa
+  ✓ the baseline is unchanged after the failure  → c323ec92-f384-4b35-89a6-9f382e46190f
 
 $ POST /api/apis/:id/specs  (v2.yaml) — a later check after the failure
 HTTP 200:
     {
-      "id": "5723ba83-e32f-456f-a3b8-5e0923e9dcf1",
-      "apiId": "18e32635-34df-4400-9c63-57e72ca3f2ae",
-      "startedAt": "2026-11-22T06:00:19.760Z",
-      "finishedAt": "2026-11-22T06:00:19.785Z",
+      "id": "6b8db7d9-4721-4701-ac30-82917bd1797e",
+      "apiId": "b63ad2d0-07b9-4953-9e46-85200827cf42",
+      "startedAt": "2026-11-30T22:31:46.699Z",
+      "finishedAt": "2026-11-30T22:31:46.726Z",
       "outcome": {
         "value": "changed",
         "label": "Changed"
       },
-      "specVersionId": "b20bdc28-7ddd-47f7-8562-725e909b745b",
-      "errorDetail": null
+      "specVersionId": "092a397c-48b2-4d78-bbb1-add40ddd9405",
+      "errorDetail": null,
+      "failureStage": null
     }
   ✓ outcome is "changed"  → changed
   ✓ a second version is stored  → 2
-  ✓ the baseline is not moved by a check (it stays v1)  → 14cd1e4f-bbd2-4e39-8b2f-049600b47daa
+  ✓ the baseline is not moved by a check (it stays v1)  → c323ec92-f384-4b35-89a6-9f382e46190f
 
-$ detectAndClassify(db, apiId, v1, v2)  — called directly; its HTTP route comes with the orchestrator (inc 13)
+$ detectAndClassify(db, apiId, v1, v2)  — called directly rather than through the orchestrator HTTP route
 difference list (FR-06):
     [
       "GET /customers/{id}  response-optional-property-added  /components/schemas/Customer/properties/phone",
