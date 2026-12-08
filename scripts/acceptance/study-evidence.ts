@@ -36,8 +36,25 @@ export const STUDY_CONDITIONS = {
   reviewed: 'every B2/B3 validation pass has a named human review',
 } as const;
 
+/** The matrix cell a trial belongs to, written `scenarioId/baseline/rN`. */
+function cellOf(t: { scenarioId: string; baseline: string; repeat: number }): string {
+  return `${t.scenarioId}/${t.baseline}/r${t.repeat}`;
+}
+
+/** Every cell the study's config asks for: scenarioIds x baselines x repeats 1..repeat. */
+function matrixCells(study: EvaluationStudy): string[] {
+  const { scenarioIds, baselines, repeat } = study.config;
+  return scenarioIds.flatMap((scenarioId) =>
+    baselines.flatMap((baseline) =>
+      Array.from({ length: repeat }, (_, i) => cellOf({ scenarioId, baseline, repeat: i + 1 })),
+    ),
+  );
+}
+
 /**
  * Judges a parsed study against the AT-12 conditions. Pure: no file or network access.
+ * An interrupted trial counts as finished when a completed trial exists for the same
+ * scenario/baseline/repeat; every configured cell needs a completed trial.
  * @param study - A study already validated by {@link EvaluationStudySchema}.
  * @returns The conditions met and missing.
  */
@@ -62,8 +79,19 @@ export function judgeStudy(study: EvaluationStudy): Pick<StudyEvidence, 'met' | 
     incomplete.push(
       `${study.config.scenarioIds.length}/${study.manifest.length} scenarios and baselines ${study.config.baselines.join(', ')} selected`,
     );
-  const unfinished = study.trials.filter((t) => !t.completed).length;
-  if (unfinished) incomplete.push(`${unfinished} trial(s) not completed`);
+  // An interrupted trial stays in the file as evidence and `--resume` reruns it (eval/README.md),
+  // so it is unfinished only when its scenario/baseline/repeat cell has no completed trial.
+  const done = new Set(study.trials.filter((t) => t.completed).map(cellOf));
+  const unfinished = study.trials.filter((t) => !t.completed && !done.has(cellOf(t))).map(cellOf);
+  if (unfinished.length)
+    incomplete.push(
+      `${unfinished.length} trial(s) not completed and not rerun: ${unfinished.join(', ')}`,
+    );
+  const missingCells = matrixCells(study).filter((cell) => !done.has(cell));
+  if (missingCells.length)
+    incomplete.push(
+      `${missingCells.length} scenario/baseline/repeat cell(s) have no completed trial: ${missingCells.join(', ')}`,
+    );
   if (study.inFlight) incomplete.push('a trial is still in flight');
   need(STUDY_CONDITIONS.complete, incomplete.length === 0, incomplete.join('; '));
 

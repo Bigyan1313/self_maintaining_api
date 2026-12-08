@@ -74,9 +74,58 @@ describe('judgeStudy', () => {
     expect(subset.missing.map((m) => m.item)).toContain(STUDY_CONDITIONS.complete);
     const unfinished = judgeStudy({
       ...s,
-      trials: [...s.trials, sampleTrial({ completed: false })],
+      trials: s.trials.map((t, i) => (i === 0 ? { ...t, completed: false } : t)),
     });
     expect(unfinished.missing[0]?.reason).toContain('1 trial(s) not completed');
+  });
+
+  it('counts an interrupted trial as finished when its cell was rerun to completion', () => {
+    const s = goodStudy();
+    const interrupted = sampleTrial({ baseline: 'B2', repeat: 1, completed: false });
+    const result = judgeStudy({ ...s, trials: [interrupted, ...s.trials] });
+    expect(result.met).toContain(STUDY_CONDITIONS.complete);
+    expect(result.missing).toEqual([]);
+    expect(verdictOf(result)).toBe('PASS');
+  });
+
+  it('reports an interrupted trial with no completed rerun as incomplete', () => {
+    const s = goodStudy();
+    const trials = s.trials.map((t) =>
+      t.baseline === 'B2' && t.repeat === 1
+        ? { ...t, completed: false, outcome: 'stage_failure' as const, review: null }
+        : t,
+    );
+    const result = judgeStudy({ ...s, trials });
+    expect(result.missing).toEqual([
+      {
+        item: STUDY_CONDITIONS.complete,
+        reason: expect.stringContaining('1 trial(s) not completed and not rerun: x/B2/r1'),
+      },
+    ]);
+    expect(verdictOf(result)).toBe('PARTIAL');
+  });
+
+  it('names every scenario/baseline/repeat cell without a completed trial', () => {
+    const s = goodStudy();
+    const result = judgeStudy({
+      ...s,
+      trials: s.trials.filter((t) => !(t.baseline === 'B1' && t.repeat === 3)),
+    });
+    expect(result.missing).toEqual([
+      {
+        item: STUDY_CONDITIONS.complete,
+        reason: '1 scenario/baseline/repeat cell(s) have no completed trial: x/B1/r3',
+      },
+    ]);
+    const twoScenarios = judgeStudy({
+      ...s,
+      config: { ...s.config, scenarioIds: ['x', 'y'] },
+      manifest: [...s.manifest, { ...s.manifest[0]!, id: 'y' }],
+    });
+    expect(twoScenarios.missing.map((m) => m.item)).toEqual([STUDY_CONDITIONS.complete]);
+    expect(twoScenarios.missing[0]?.reason).toContain('9 scenario/baseline/repeat cell(s)');
+    expect(twoScenarios.missing[0]?.reason).toContain('y/B1/r1');
+    expect(twoScenarios.missing[0]?.reason).toContain('y/B3/r3');
   });
 
   it('requires 3 repeats configured and present', () => {
@@ -90,7 +139,11 @@ describe('judgeStudy', () => {
       { item: STUDY_CONDITIONS.repeats, reason: 'configured repeat 1; repeats present: 1' },
     ]);
     const gap = judgeStudy({ ...s, trials: s.trials.filter((t) => t.repeat !== 2) });
-    expect(gap.missing.map((m) => m.item)).toEqual([STUDY_CONDITIONS.repeats]);
+    expect(gap.missing.map((m) => m.item)).toEqual([
+      STUDY_CONDITIONS.complete,
+      STUDY_CONDITIONS.repeats,
+    ]);
+    expect(gap.missing[0]?.reason).toContain('x/B1/r2, x/B2/r2, x/B3/r2');
   });
 
   it('names every B2/B3 validation pass that lacks a named review; B1 needs none', () => {
