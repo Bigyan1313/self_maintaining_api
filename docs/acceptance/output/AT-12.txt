@@ -27,17 +27,17 @@ stderr:
   ✓ excludes a modified frozen hash before any container/model execution  → passed
   ✓ stops container timeouts/errors before B3 can make another model call  → passed
 
-$ inspect evaluation study SMA_EVAL_LABEL=inc16-verified
+$ inspect evaluation study SMA_EVAL_LABEL=live-final
 study:
     {
-      "path": "eval/results/inc16-verified/results.json",
-      "sha256": "46455ad062353882eca63c416d443ea298afd9947596b9a78e6bbf8e81d153e3",
-      "gitCommit": "3dbf1fd45a2db3124be90c2228dc5b80bdee70ab",
-      "modelId": "FakeLlmAdapter"
+      "path": "eval/results/live-final/results.json",
+      "sha256": "3c9682dd3045c8b68cf9eb9ebd9b5993a732d93d0c2915be36bba0075525d845",
+      "gitCommit": "64c9d6a77ab7480249ef3cd727e543caf4755b2d",
+      "modelId": "claude-sonnet-5-5"
     }
+  ✓ evaluation study used a live model (not the fake adapter)
   ✓ evaluation study is complete (all scenarios and baselines B1, B2, B3)
-  – NOT RUN: evaluation study used a live model (not the fake adapter) (study "inc16-verified" was produced by the fake model adapter)
-  – NOT RUN: evaluation study ran 3 repeats (configured repeat 1; repeats present: 1)
-  – NOT RUN: every B2/B3 validation pass has a named human review (2 of 2 B2/B3 validation passes lack a named review: rename-shop-flat/B2/r1, rename-shop-flat/B3/r1)
+  ✓ evaluation study ran 3 repeats
+  ✓ every B2/B3 validation pass has a named human review
 
-RESULT AT-12: PARTIAL — All 22 assertions that can run on this build passed; 3 required part(s) remain unexecuted: evaluation study used a live model (not the fake adapter) (study "inc16-verified" was produced by the fake model adapter); evaluation study ran 3 repeats (configured repeat 1; repeats present: 1); every B2/B3 validation pass has a named human review (2 of 2 B2/B3 validation passes lack a named review: rename-shop-flat/B2/r1, rename-shop-flat/B3/r1).
+RESULT AT-12: PASS — All 25 assertions passed.

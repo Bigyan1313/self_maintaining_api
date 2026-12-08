@@ -3,8 +3,8 @@
 $ Create the consumer copy and register it: POST /api/repositories
 repository:
     {
-      "repositoryId": "474175c3-751f-43f2-9d7d-1e3f8a4a0e41",
-      "head": "93a8d27d57d69af13f076ae07b8a31dbd2d8f39e"
+      "repositoryId": "9f318c11-9e17-4929-8f36-0814a4f2154b",
+      "head": "e52e97dedea01110cb4cbc68a91d952b3ce1b449"
     }
 
 $ locate(db, run, repo, {"method":"GET","path":"/customers/{id}"})  — fetch
@@ -52,7 +52,7 @@ result:
     … (39 more lines)
   ✓ outcome is "affected"  → affected
   ✓ found fetch at src/customers.ts:12 with column and excerpt (FR-13, FR-14)  → src/customers.ts:12:21
-  ✓ call sites, coverage and the locate stage result are stored; the run records the real commit  → {   "callSites": 1,   "coverage": 76,   "stageResults": 1,   "commitSha": "93a8d27d57d69af13f076ae07b8a31dbd2d8f39e" }
+  ✓ call sites, coverage and the locate stage result are stored; the run records the real commit  → {   "callSites": 1,   "coverage": 76,   "stageResults": 1,   "commitSha": "e52e97dedea01110cb4cbc68a91d952b3ce1b449" }
 
 $ locate(db, run, repo, {"method":"GET","path":"/orders/{id}"})  — axios instance
 result:
@@ -99,7 +99,7 @@ result:
     … (39 more lines)
   ✓ outcome is "affected"  → affected
   ✓ found axios_instance at src/orders.ts:27 with column and excerpt (FR-13, FR-14)  → src/orders.ts:27:26
-  ✓ call sites, coverage and the locate stage result are stored; the run records the real commit  → {   "callSites": 1,   "coverage": 76,   "stageResults": 1,   "commitSha": "93a8d27d57d69af13f076ae07b8a31dbd2d8f39e" }
+  ✓ call sites, coverage and the locate stage result are stored; the run records the real commit  → {   "callSites": 1,   "coverage": 76,   "stageResults": 1,   "commitSha": "e52e97dedea01110cb4cbc68a91d952b3ce1b449" }
 
 $ locate(db, run, repo, {"method":"DELETE","path":"/orders/{id}"})  — axios static
 result:
@@ -146,7 +146,7 @@ result:
     … (39 more lines)
   ✓ outcome is "affected"  → affected
   ✓ found axios_static at src/admin.ts:6 with column and excerpt (FR-13, FR-14)  → src/admin.ts:6:21
-  ✓ call sites, coverage and the locate stage result are stored; the run records the real commit  → {   "callSites": 1,   "coverage": 76,   "stageResults": 1,   "commitSha": "93a8d27d57d69af13f076ae07b8a31dbd2d8f39e" }
+  ✓ call sites, coverage and the locate stage result are stored; the run records the real commit  → {   "callSites": 1,   "coverage": 76,   "stageResults": 1,   "commitSha": "e52e97dedea01110cb4cbc68a91d952b3ce1b449" }
 
 $ locate(db, run, repo, {"method":"GET","path":"/orders/{id}/invoice","operationId":"getOrderInvoice"})  — generated client
 result:
@@ -194,7 +194,7 @@ result:
   ✓ outcome is "affected"  → affected
   ✓ found generated_client at src/invoices.ts:5 with column and excerpt (FR-13, FR-14)  → src/invoices.ts:5:25
   ✓ found generated_client at src/invoices.ts:11 with column and excerpt (FR-13, FR-14)  → src/invoices.ts:11:25
-  ✓ call sites, coverage and the locate stage result are stored; the run records the real commit  → {   "callSites": 2,   "coverage": 76,   "stageResults": 1,   "commitSha": "93a8d27d57d69af13f076ae07b8a31dbd2d8f39e" }
+  ✓ call sites, coverage and the locate stage result are stored; the run records the real commit  → {   "callSites": 2,   "coverage": 76,   "stageResults": 1,   "commitSha": "e52e97dedea01110cb4cbc68a91d952b3ce1b449" }
 
 $ Coverage limits in the same results: unsupported usage and skipped files (FR-15, FR-17)
   ✓ dynamic_url in src/unsupported/dynamicUrl.ts is reported as unsupported usage  → src/unsupported/dynamicUrl.ts:9
