@@ -35,3 +35,5 @@
   delete the previous study evidence. Bound child regression processes to thirty minutes.
 - Check links in the generated final report, test summary, supplementary diagram and historical
   acceptance record, in addition to the original architecture/diagram/acceptance checks.
+- 2026-11-30: Claude Code entered 67 B2/B3 reviews of live-final at Bigyan's request, under the reviewer name 'Claude Opus 5.5 for Bigyan Dhakal'. They were removed the same night (backup: results.json.bak-20261130-234400) because EV-07 requires a team member's review, and Bigyan reviews those 67 himself. His own 8 reviews were kept.
+- 2026-12-08: Bigyan completed all 75 B2/B3 reviews of live-final himself in the review CLI (75 correct, 0 incorrect; false confidence 0%).
