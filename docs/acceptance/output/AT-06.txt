@@ -6,18 +6,18 @@ stdout:
     
 stderr: 
   ✓ test process exited successfully  → 0
-  ✓ at least one test assertion passed  → 19
-  – NOT RUN: repair loop with the real Docker validator correct patch on attempt 1 → repaired, 1 attempt, tests 12/12 (Vitest did not execute this check in this environment)
-  – NOT RUN: repair loop with the real Docker validator wrong then correct → repaired in 2; attempt 2's context names attempt 1's failing tests (Vitest did not execute this check in this environment)
-  – NOT RUN: repair loop with the real Docker validator 4 wrong patches → failed, exactly 4 adapter calls and 4 attempt rows (Vitest did not execute this check in this environment)
-  – NOT RUN: repair loop with the real Docker validator cheating patch on attempt 2 → cheating_rejected, guard named, no attempt 3 (Vitest did not execute this check in this environment)
-  – NOT RUN: repair loop with the real Docker validator single_shot → 1 call, no guards: a @ts-ignore patch is scored, not rejected (Vitest did not execute this check in this environment)
-  – NOT RUN: repair loop with the real Docker validator token ceiling too low → aborted before the first call (Vitest did not execute this check in this environment)
-  – NOT RUN: repair loop with the real Docker validator ceiling hit mid-run → aborted, not failed (Vitest did not execute this check in this environment)
-  – NOT RUN: repair loop with the real Docker validator unconfirmed DELETE /orders/{id} → flagged, 0 adapter calls (Vitest did not execute this check in this environment)
-  – NOT RUN: repair loop with the real Docker validator adapter timeout → stage_failure (repair); refusal → flagged (Vitest did not execute this check in this environment)
-  – NOT RUN: repair loop with the real Docker validator real five-change v2: the correct rename alone is NOT reported repaired (6/12) (Vitest did not execute this check in this environment)
-  – NOT RUN: repair loop with the real Docker validator neither demo/consumer nor the rename-only repo changed (Vitest did not execute this check in this environment)
+  ✓ at least one test assertion passed  → 30
+  ✓ repair loop with the real Docker validator correct patch on attempt 1 → repaired, 1 attempt, tests 12/12  → passed
+  ✓ repair loop with the real Docker validator wrong then correct → repaired in 2; attempt 2's context names attempt 1's failing tests  → passed
+  ✓ repair loop with the real Docker validator 4 wrong patches → failed, exactly 4 adapter calls and 4 attempt rows  → passed
+  ✓ repair loop with the real Docker validator cheating patch on attempt 2 → cheating_rejected, guard named, no attempt 3  → passed
+  ✓ repair loop with the real Docker validator single_shot → 1 call, no guards: a @ts-ignore patch is scored, not rejected  → passed
+  ✓ repair loop with the real Docker validator token ceiling too low → aborted before the first call  → passed
+  ✓ repair loop with the real Docker validator ceiling hit mid-run → aborted, not failed  → passed
+  ✓ repair loop with the real Docker validator unconfirmed DELETE /orders/{id} → flagged, 0 adapter calls  → passed
+  ✓ repair loop with the real Docker validator adapter timeout → stage_failure (repair); refusal → flagged  → passed
+  ✓ repair loop with the real Docker validator real five-change v2: the correct rename alone is NOT reported repaired (6/12)  → passed
+  ✓ repair loop with the real Docker validator neither demo/consumer nor the rename-only repo changed  → passed
   ✓ repair loop (FakeLlmAdapter + mocked validator) correct patch on attempt 1 → repaired, 1 attempt, fully recorded  → passed
   ✓ repair loop (FakeLlmAdapter + mocked validator) wrong then correct → repaired in 2; attempt 2's context has attempt 1's failing test  → passed
   ✓ repair loop (FakeLlmAdapter + mocked validator) 4 wrong patches → failed, exactly 4 calls and 4 rows, no 5th call  → passed
@@ -39,4 +39,4 @@ stderr:
   ✓ repair loop (FakeLlmAdapter + mocked validator) never changes demo/consumer  → passed
   – NOT RUN: Full Appendix A end-to-end evidence (The real Docker rename workflow uses scripted model answers. Live model effectiveness and dashboard review are separate evidence.)
 
-RESULT AT-06: PARTIAL — All 21 assertions that can run on this build passed; 12 required part(s) remain unexecuted: repair loop with the real Docker validator correct patch on attempt 1 → repaired, 1 attempt, tests 12/12 (Vitest did not execute this check in this environment); repair loop with the real Docker validator wrong then correct → repaired in 2; attempt 2's context names attempt 1's failing tests (Vitest did not execute this check in this environment); repair loop with the real Docker validator 4 wrong patches → failed, exactly 4 adapter calls and 4 attempt rows (Vitest did not execute this check in this environment); repair loop with the real Docker validator cheating patch on attempt 2 → cheating_rejected, guard named, no attempt 3 (Vitest did not execute this check in this environment); repair loop with the real Docker validator single_shot → 1 call, no guards: a @ts-ignore patch is scored, not rejected (Vitest did not execute this check in this environment); repair loop with the real Docker validator token ceiling too low → aborted before the first call (Vitest did not execute this check in this environment); repair loop with the real Docker validator ceiling hit mid-run → aborted, not failed (Vitest did not execute this check in this environment); repair loop with the real Docker validator unconfirmed DELETE /orders/{id} → flagged, 0 adapter calls (Vitest did not execute this check in this environment); repair loop with the real Docker validator adapter timeout → stage_failure (repair); refusal → flagged (Vitest did not execute this check in this environment); repair loop with the real Docker validator real five-change v2: the correct rename alone is NOT reported repaired (6/12) (Vitest did not execute this check in this environment); repair loop with the real Docker validator neither demo/consumer nor the rename-only repo changed (Vitest did not execute this check in this environment); Full Appendix A end-to-end evidence (The real Docker rename workflow uses scripted model answers. Live model effectiveness and dashboard review are separate evidence.).
+RESULT AT-06: PARTIAL — All 32 assertions that can run on this build passed; 1 required part(s) remain unexecuted: Full Appendix A end-to-end evidence (The real Docker rename workflow uses scripted model answers. Live model effectiveness and dashboard review are separate evidence.).

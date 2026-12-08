@@ -3,8 +3,8 @@
 $ POST /api/apis {name: "demo-shop-at03", specText: v1}, then POST /api/apis/:id/specs (v2)
 versions:
     {
-      "v1": "0f60c026-97b0-4a95-be59-fc5a4643ddfa",
-      "v2": "7d21e7fb-7689-4c38-89fa-f3efe601ce83",
+      "v1": "3f746353-ff2a-4995-b46b-48051845ad57",
+      "v2": "6bd155ff-0e45-403b-bd4d-c42f442d6c36",
       "outcome": "changed"
     }
 
@@ -44,15 +44,15 @@ $ Compare with the 9 hand-written expected differences; check each pointer again
 $ GET /api/changes?apiId=<id>  (the stored rows, as the dashboard will read them)
 stored changes:
     [
-      "DELETE /orders/{id} | Breaking | Endpoint removed | Mapping unconfirmed",
-      "GET /orders/{id} | Breaking | Field type changed | Mapping confirmed",
       "GET /orders/{id} | Safe | Other change | Mapping unconfirmed",
-      "GET /orders | Breaking | Required parameter added | Mapping confirmed",
-      "GET /invoices/{orderId} | Safe | Other change | Mapping unconfirmed",
-      "GET /orders/{id}/invoice | Breaking | Endpoint removed | Mapping confirmed",
+      "GET /customers/{id} | Safe | Other change | Mapping unconfirmed",
       "GET /customers/{id} | Breaking | Field renamed | Mapping confirmed",
       "GET /customers/{id} | Safe | Other change | Mapping unconfirmed",
-      "GET /customers/{id} | Safe | Other change | Mapping unconfirmed"
+      "GET /orders/{id}/invoice | Breaking | Endpoint removed | Mapping confirmed",
+      "GET /orders | Breaking | Required parameter added | Mapping confirmed",
+      "GET /invoices/{orderId} | Safe | Other change | Mapping unconfirmed",
+      "GET /orders/{id} | Breaking | Field type changed | Mapping confirmed",
+      "DELETE /orders/{id} | Breaking | Endpoint removed | Mapping unconfirmed"
     ]
   ✓ every stored change keeps its pointer and before/after evidence (FR-08)  → 9
   – NOT RUN: "over the frozen pairs": the other scenario pairs (Frozen scenarios exist; this check executes only the demo pair. Full admission evidence comes from scenarios:verify.)
